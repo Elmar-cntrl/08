@@ -1,18 +1,26 @@
 import React, { Component } from 'react';
-
 import './item-add.css';
 
 export default class ItemAddForm extends Component {
+    ////////////////////////////////////////////////////////////////////////////////
+    onSubmit = (e) => {
+        e.preventDefault();
+        this.props.onItemAdded('Hello world');
+    };
+    ////////////////////////////////////////////////////////////////////////////////
 
     render() {
         return (
-            <div className="item-add-form">
+            <form
+                className="item-add-form"
+                onSubmit={this.onSubmit}
+            >
                 <button
                     className="btn btn-outline-secondary"
-                    >
+                >
                     Add Item
                 </button>
-            </div>
-        )
+            </form>
+        );
     }
 }
